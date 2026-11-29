@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brian Charles — Academic &amp; Engineering Hub | ISCI 2026</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lightweight QR Code Generator Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #070d19;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 85%, rgba(6, 182, 212, 0.12), transparent 42%);
+    }
+    /* Ensure generated QR image/canvas scales cleanly inside its white frame */
+    #qrcode-container img,
+    #qrcode-container canvas {
+      display: block;
+      margin: 0 auto;
+      border-radius: 0.5rem;
+    }
+  </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Main Centered Container -->
+  <main class="w-full max-w-xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+
+    <!-- Profile Header Card -->
+    <header class="bg-slate-900/80 backdrop-blur-md border border-slate-800/90 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-cyan-950/20 text-center mb-6">
+      <!-- ISCI 2026 Symposium Badge -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/25 text-cyan-300 text-xs font-semibold tracking-wide uppercase mb-5">
+        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+        ISCI 2026 Presenter • Bengaluru
+      </div>
+
+      <!-- Monogram Avatar -->
+      <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-sky-500 via-cyan-500 to-blue-700 p-[2px] shadow-lg shadow-cyan-500/20">
+        <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center">
+          <span class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-sky-300 to-cyan-300 bg-clip-text text-transparent">BC</span>
+        </div>
+      </div>
+
+      <!-- Name & Academic Title -->
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Brian Charles</h1>
+      <p class="mt-2 text-sm sm:text-base text-slate-300 font-medium leading-relaxed">
+        M.Tech Automotive Technology • Embedded Systems, Edge AI &amp; Contactless rPPG
+      </p>
+      <p class="mt-1.5 text-xs text-slate-400">
+        Presidency University &amp; M.S. Ramaiah UAS, Bengaluru
+      </p>
+
+      <!-- Quick Action Row: Save Contact (.vcf) & Slide QR Modal -->
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button
+          id="download-vcf-btn"
+          type="button"
+          onclick="downloadVCard()"
+          class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 transition-all active:scale-[0.98] cursor-pointer"
+        >
+          <!-- Contact Card SVG Icon -->
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <line x1="19" y1="8" x2="19" y2="14"/>
+            <line x1="22" y1="11" x2="16" y2="11"/>
+          </svg>
+          Download Contact (.vcf)
+        </button>
+
+        <button
+          id="open-qr-btn"
+          type="button"
+          onclick="toggleQrModal(true)"
+          class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700/90 hover:border-cyan-500/40 text-slate-100 font-semibold text-sm transition-all active:scale-[0.98] cursor-pointer"
+        >
+          <!-- QR Code SVG Icon -->
+          <svg class="w-4 h-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <path d="M14 14h3v3h-3z"/>
+            <path d="M17 17h4v4h-4z"/>
+            <path d="M14 20h1"/>
+            <path d="M20 14h1"/>
+          </svg>
+          Share / Slide QR Code
+        </button>
+      </div>
+    </header>
+
+    <!-- Links Section -->
+    <section aria-label="Academic and Engineering Links" class="space-y-3.5">
+
+      <!-- 1. ORCID iD -->
+      <a
+        href="https://orcid.org/0009-0004-7346-3070"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group flex items-center justify-between p-4 rounded-2xl bg-slate-900/75 hover:bg-slate-900 border border-slate-800/90 hover:border-emerald-500/40 transition-all shadow-md"
+      >
+        <div class="flex items-center gap-4 min-w-0">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
+            <!-- ORCID iD Crisp SVG -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zM8.69 16.75H7.22V9.36h1.47v7.39zm-.735-8.41a.88.88 0 1 1 0-1.76.88.88 0 0 1 0 1.76zm8.585 4.71c0 2.38-1.73 3.7-4.08 3.7h-2.32V9.36h2.43c2.42 0 3.97 1.44 3.97 3.69zm-1.52.02c0-1.52-.97-2.44-2.55-2.44h-.86v4.84h.92c1.61 0 2.49-.93 2.49-2.4z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-white text-base">ORCID iD</span>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Research</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 truncate mt-0.5">0009-0004-7346-3070</p>
+          </div>
+        </div>
+        <svg class="w-5 h-5 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-0.5 transition-all shrink-0 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+        </svg>
+      </a>
+
+      <!-- 2. LinkedIn -->
+      <a
+        href="https://in.linkedin.com/in/brian-charles-8411b5286"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group flex items-center justify-between p-4 rounded-2xl bg-slate-900/75 hover:bg-slate-900 border border-slate-800/90 hover:border-sky-500/40 transition-all shadow-md"
+      >
+        <div class="flex items-center gap-4 min-w-0">
+          <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/25 flex items-center justify-center text-sky-400 shrink-0 group-hover:scale-105 transition-transform">
+            <!-- LinkedIn Crisp SVG -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-white text-base">LinkedIn</span>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/20">Network</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 truncate mt-0.5">in/brian-charles-8411b5286</p>
+          </div>
+        </div>
+        <svg class="w-5 h-5 text-slate-500 group-hover:text-sky-400 group-hover:translate-x-0.5 transition-all shrink-0 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+        </svg>
+      </a>
+
+      <!-- 3. GitHub -->
+      <a
+        href="https://github.com/briancharles5805"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group flex items-center justify-between p-4 rounded-2xl bg-slate-900/75 hover:bg-slate-900 border border-slate-800/90 hover:border-cyan-500/40 transition-all shadow-md"
+      >
+        <div class="flex items-center gap-4 min-w-0">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-300 shrink-0 group-hover:scale-105 transition-transform">
+            <!-- GitHub Crisp SVG -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-white text-base">GitHub</span>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Code</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 truncate mt-0.5">github.com/briancharles5805</p>
+          </div>
+        </div>
+        <svg class="w-5 h-5 text-slate-500 group-hover:text-cyan-400 group-hover:translate-x-0.5 transition-all shrink-0 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+        </svg>
+      </a>
+
+      <!-- 4. Email + One-Click Copy Button -->
+      <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-900/75 hover:bg-slate-900 border border-slate-800/90 hover:border-blue-500/40 transition-all shadow-md">
+        <a
+          href="mailto:briancharlesoff@gmail.com"
+          class="group flex items-center gap-4 min-w-0 flex-1"
+        >
+          <div class="w-11 h-11 rounded-xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center text-blue-400 shrink-0 group-hover:scale-105 transition-transform">
+            <!-- Mail Crisp SVG -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <span class="font-bold text-white text-base block group-hover:text-blue-300 transition-colors">Email</span>
+            <p class="text-xs sm:text-sm text-slate-400 truncate mt-0.5">briancharlesoff@gmail.com</p>
+          </div>
+        </a>
+        <button
+          type="button"
+          onclick="copyEmail()"
+          class="ml-3 px-3 py-2 rounded-xl bg-slate-800 hover:bg-blue-500/20 border border-slate-700 hover:border-blue-400/40 text-xs font-semibold text-slate-200 hover:text-blue-200 inline-flex items-center gap-1.5 shrink-0 transition-all active:scale-95 cursor-pointer"
+          title="Copy email address"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          Copy Email
+        </button>
+      </div>
+
+      <!-- 5. Instagram -->
+      <a
+        href="https://instagram.com/brian_charles_23"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group flex items-center justify-between p-4 rounded-2xl bg-slate-900/75 hover:bg-slate-900 border border-slate-800/90 hover:border-pink-500/40 transition-all shadow-md"
+      >
+        <div class="flex items-center gap-4 min-w-0">
+          <div class="w-11 h-11 rounded-xl bg-pink-500/10 border border-pink-500/25 flex items-center justify-center text-pink-400 shrink-0 group-hover:scale-105 transition-transform">
+            <!-- Instagram Crisp SVG -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <span class="font-bold text-white text-base block">Instagram</span>
+            <p class="text-xs sm:text-sm text-slate-400 truncate mt-0.5">@brian_charles_23</p>
+          </div>
+        </div>
+        <svg class="w-5 h-5 text-slate-500 group-hover:text-pink-400 group-hover:translate-x-0.5 transition-all shrink-0 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+        </svg>
+      </a>
+
+    </section>
+
+    <!-- Embedded Slide QR Generator Card (Quick Access without opening modal) -->
+    <section class="mt-6 bg-slate-900/80 border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-xl">
+      <div class="flex flex-col sm:flex-row items-center gap-5">
+        <!-- QR Preview Box -->
+        <div class="bg-white p-3 rounded-2xl shadow-inner shrink-0">
+          <div id="inline-qrcode" class="w-[132px] h-[132px] flex items-center justify-center"></div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex-1 text-center sm:text-left w-full">
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cyan-400 mb-1">
+            <span>ISCI 2026 Closing Slide QR</span>
+          </div>
+          <h2 class="text-base sm:text-lg font-bold text-white">One-Scan Link Hub QR Code</h2>
+          <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+            Paste your hosted GitHub Pages URL below (or keep the default) and export a high-contrast PNG for your final slide.
+          </p>
+
+          <div class="mt-3 flex flex-col sm:flex-row gap-2">
+            <input
+              id="qr-url-input"
+              type="url"
+              aria-label="Target URL for QR code"
+              placeholder="https://briancharles5805.github.io"
+              class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs text-slate-200 placeholder-slate-500"
+            />
+            <button
+              type="button"
+              onclick="downloadQrPng()"
+              class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs shrink-0 transition-all active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download QR PNG
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="w-full max-w-xl mx-auto px-4 pb-8 text-center text-xs text-slate-500">
+    <p>Brian Charles • 3rd International Symposium on Collaborative Informatics (ISCI 2026)</p>
+  </footer>
+
+  <!-- Fullscreen / Large QR Modal for Easy Presentation Scanning -->
+  <div
+    id="qr-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="qr-modal-title"
+  >
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl relative">
+      <button
+        type="button"
+        onclick="toggleQrModal(false)"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition-colors cursor-pointer"
+        aria-label="Close QR modal"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/25 text-cyan-300 text-xs font-semibold mb-3">
+        Scan to Connect
+      </span>
+      <h3 id="qr-modal-title" class="text-xl font-extrabold text-white">Brian Charles — Link Hub</h3>
+      <p id="modal-url-caption" class="text-xs text-slate-400 mt-1 break-all px-2"></p>
+
+      <!-- High-res QR Container -->
+      <div class="my-5 bg-white p-4 rounded-2xl inline-block shadow-lg">
+        <div id="qrcode-container"></div>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <button
+          type="button"
+          onclick="downloadQrPng()"
+          class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 transition-all active:scale-[0.98] cursor-pointer"
+        >
+          Download QR PNG for Slide
+        </button>
+        <button
+          type="button"
+          onclick="copyHubUrl()"
+          class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition-all cursor-pointer"
+        >
+          Copy Hub URL
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200"
+  >
+    <div class="px-4 py-2.5 rounded-full bg-slate-800 border border-cyan-400/40 text-cyan-100 text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <script>
+    // Default hub URL fallback if opened locally (file://) or inside a sandboxed preview
+    const DEFAULT_FALLBACK_URL = 'https://briancharles5805.github.io';
+    let toastTimeout = null;
+
+    // Determine the best initial URL for the QR code
+    function getInitialHubUrl() {
+      try {
+        const href = window.location.href;
+        if (href && (href.startsWith('http://') || href.startsWith('https://')) && !href.includes('about:srcdoc')) {
+          return href;
+        }
+      } catch (e) {
+        // Fallback when restricted
+      }
+      return DEFAULT_FALLBACK_URL;
+    }
+
+    // Show non-blocking toast message
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    // Copy text using execCommand fallback compatible with iFrames
+    function copyTextToClipboard(text, successMessage) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage);
+      } catch (err) {
+        showToast('Unable to copy automatically');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function copyEmail() {
+      copyTextToClipboard('briancharlesoff@gmail.com', 'Email copied: briancharlesoff@gmail.com');
+    }
+
+    function copyHubUrl() {
+      const url = document.getElementById('qr-url-input').value.trim() || DEFAULT_FALLBACK_URL;
+      copyTextToClipboard(url, 'Hub URL copied to clipboard');
+    }
+
+    // Render QR codes in both the inline card and the modal
+    function renderQrCodes(targetUrl) {
+      const cleanUrl = targetUrl.trim() || DEFAULT_FALLBACK_URL;
+      const inlineContainer = document.getElementById('inline-qrcode');
+      const modalContainer = document.getElementById('qrcode-container');
+      const modalCaption = document.getElementById('modal-url-caption');
+
+      inlineContainer.innerHTML = '';
+      modalContainer.innerHTML = '';
+      modalCaption.textContent = cleanUrl;
+
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(inlineContainer, {
+          text: cleanUrl,
+          width: 132,
+          height: 132,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+
+        new QRCode(modalContainer, {
+          text: cleanUrl,
+          width: 240,
+          height: 240,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      }
+    }
+
+    // Export high-resolution padded PNG suitable for pasting onto ISCI 2026 slides
+    function downloadQrPng() {
+      const modalContainer = document.getElementById('qrcode-container');
+      const sourceCanvas = modalContainer.querySelector('canvas');
+      const sourceImg = modalContainer.querySelector('img');
+
+      const exportSize = 512;
+      const padding = 36;
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = exportSize;
+      outCanvas.height = exportSize;
+      const ctx = outCanvas.getContext('2d');
+
+      // Solid white background with quiet zone for reliable projector scanning
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, exportSize, exportSize);
+
+      const drawAndSave = (drawable) => {
+        ctx.drawImage(drawable, padding, padding, exportSize - padding * 2, exportSize - padding * 2);
+        const link = document.createElement('a');
+        link.download = 'Brian_Charles_ISCI2026_QR.png';
+        link.href = outCanvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('Downloaded Brian_Charles_ISCI2026_QR.png');
+      };
+
+      if (sourceCanvas) {
+        drawAndSave(sourceCanvas);
+      } else if (sourceImg && sourceImg.src) {
+        const img = new Image();
+        img.onload = () => drawAndSave(img);
+        img.src = sourceImg.src;
+      } else {
+        showToast('QR code is still initializing');
+      }
+    }
+
+    // Generate and download standard vCard 3.0 (.vcf)
+    function downloadVCard() {
+      const vcardLines = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Charles;Brian;;;',
+        'FN:Brian Charles',
+        'TITLE:M.Tech Automotive Technology | Embedded Systems, Edge AI & rPPG',
+        'ORG:Presidency University & M.S. Ramaiah UAS, Bengaluru',
+        'EMAIL;TYPE=INTERNET,PREF:briancharlesoff@gmail.com',
+        'URL;TYPE=ORCID:https://orcid.org/0009-0004-7346-3070',
+        'URL;TYPE=LinkedIn:https://in.linkedin.com/in/brian-charles-8411b5286',
+        'URL;TYPE=GitHub:https://github.com/briancharles5805',
+        'NOTE:ISCI 2026 Presenter — Contactless rPPG Vital Signs Monitoring for UAVs',
+        'END:VCARD'
+      ].join('\r\n');
+
+      const blob = new Blob([vcardLines], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Brian_Charles_ISCI2026.vcf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Contact card (.vcf) downloaded');
+    }
+
+    // Toggle QR Modal visibility
+    function toggleQrModal(show) {
+      const modal = document.getElementById('qr-modal');
+      if (show) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    // Close modal on backdrop click or Escape key
+    document.getElementById('qr-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'qr-modal') toggleQrModal(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') toggleQrModal(false);
+    });
+
+    // Initialize on window load
+    window.onload = function () {
+      const urlInput = document.getElementById('qr-url-input');
+      const initialUrl = getInitialHubUrl();
+      urlInput.value = initialUrl;
+      renderQrCodes(initialUrl);
+
+      urlInput.addEventListener('input', (e) => {
+        renderQrCodes(e.target.value);
+      });
+    };
+  </script>
+</body>
+</html>
